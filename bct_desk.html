@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCT (23CIV1301) Revision Deck</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-front-bg: linear-gradient(145deg, #ffffff, #f1f5f9);
+            --card-back-bg: linear-gradient(145deg, #1e293b, #0f172a);
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --accent: #f59e0b;
+            --text-main: #f8fafc;
+            --border-radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            max-width: 900px;
+            margin-bottom: 24px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Control Panel */
+        .controls-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 20px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .search-box {
+            flex: 1 1 250px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 10px 16px;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 12px var(--primary-glow);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: rgba(51, 65, 85, 0.8);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 9px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: #475569;
+        }
+
+        .btn.active {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            border-color: transparent;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-accent:hover {
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .stats-bar {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 0 8px;
+        }
+
+        /* 3D Grid Layout */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1200px;
+            perspective: 1200px;
+        }
+
+        /* Playing Card Container */
+        .card-wrapper {
+            height: 380px;
+            perspective: 1000px;
+        }
+
+        .card-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border-radius: var(--border-radius);
+        }
+
+        .card-wrapper:hover .card-3d:not(.flipped) {
+            transform: translateY(-8px) rotateX(4deg) rotateY(-4deg);
+        }
+
+        .card-3d.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* Card Faces */
+        .card-face {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: var(--border-radius);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        /* Card Front - Playing Card Styling */
+        .card-front {
+            background: var(--card-front-bg);
+            color: #0f172a;
+        }
+
+        .card-corner-icon {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.25;
+            font-weight: 900;
+        }
+        .top-left { top: 12px; left: 14px; }
+        .bottom-right { bottom: 12px; right: 14px; transform: rotate(180deg); }
+
+        .card-tag {
+            align-self: flex-start;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .tag-u1 { background: #e0e7ff; color: #3730a3; }
+        .tag-u2 { background: #fef3c7; color: #92400e; }
+
+        .card-question {
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.5;
+            color: #1e293b;
+            margin: 15px 0;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-hint {
+            font-size: 0.78rem;
+            color: #6366f1;
+            font-weight: 700;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+
+        /* Card Back */
+        .card-back {
+            background: var(--card-back-bg);
+            color: #f1f5f9;
+            transform: rotateY(180deg);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .answer-header {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #f59e0b;
+            font-weight: 800;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 12px;
+        }
+
+        .answer-body {
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+            overflow-y: auto;
+            padding-right: 4px;
+            flex-grow: 1;
+        }
+
+        .answer-body ul {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .answer-body li {
+            margin-bottom: 6px;
+        }
+
+        /* Scrollbar Styling */
+        .answer-body::-webkit-scrollbar { width: 4px; }
+        .answer-body::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+
+        /* Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .controls-panel { flex-direction: column; align-items: stretch; }
+            .btn-group { justify-content: center; }
+            .card-wrapper { height: 360px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BCT (23CIV1301) Interactive Revision Deck</h1>
+        <p class="subtitle">Flip playing-card style flashcards to master Unit I & II Exam Syllabus</p>
+    </header>
+
+    <div class="controls-panel">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search topic, keyword, or question...">
+        
+        <div class="btn-group">
+            <button class="btn active" onclick="filterCards('all', this)">All Cards</button>
+            <button class="btn" onclick="filterCards('unit1', this)">Unit I (Materials)</button>
+            <button class="btn" onclick="filterCards('unit2', this)">Unit II (Foundations)</button>
+        </div>
+
+        <button class="btn btn-accent" id="flipAllBtn" onclick="toggleFlipAll()">🔄 Flip All</button>
+    </div>
+
+    <div class="stats-bar">
+        <span id="cardCounter">Showing 0 cards</span>
+        <span>Tap any card to flip 3D ♠♥</span>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid">
+        </div>
+
+    <script>
+        const flashcards = [
+            // UNIT 1
+            {
+                unit: "unit1",
+                unitLabel: "Unit I",
+                symbol: "♠",
+                question: "Define Cement and explain its important physical properties.",
+                answer: "<b>Cement:</b> Finely ground binding agent that hydrates when mixed with water to bind sand and aggregate into concrete.<br><br><b>Key Properties:</b><ul><li><b>Fineness:</b> Controls hydration speed & rate of strength gain.</li><li><b>Setting Time:</b> Initial (>30 min) & Final (<600 min).</li><li><b>Soundness:</b> Ensures resistance to volume expansion after setting.</li><li><b>Compressive Strength:</b> Resists crushing loads.</li></ul>"
+            },
+            {
+                unit: "unit1",
+                unitLabel: "Unit I",
+                symbol: "♦",
+                question: "Explain Bogue's Compounds formed during cement hydration.",
+                answer: "<b>4 Hydration Compounds:</b><ul><li><b>C3S (Alite, 40-50%):</b> Gives early strength (1 to 14 days).</li><li><b>C2S (Belite, 20-25%):</b> Hydrates slowly for ultimate long-term strength.</li><li><b>C3A (Celite, 8-12%):</b> Causes immediate flash setting & generates high heat.</li><li><b>C4AF (8-10%):</b> Gives grey color; minor strength contribution.</li></ul>"
+            },
+            {
+                unit: "unit1",
+                unitLabel: "Unit I",
+                symbol: "♣",
+                question: "Explain M-Sand manufacturing and its advantages over River Sand.",
+                answer: "<b>Manufactured Sand (M-Sand):</b> Produced by crushing hard granite rock in high-speed vertical shaft impactors.<br><br><b>Advantages:</b><ul><li><b>Zero Silt:</b> Higher structural strength without clay impurities.</li><li><b>Eco-Friendly:</b> Prevents riverbed erosion and water table drop.</li><li><b>Consistent Quality:</b> Strictly graded particle distribution.</li></ul>"
+            },
+            {
+                unit: "unit1",
+                unitLabel: "Unit I",
+                symbol: "♥",
+                question: "Differentiate between Plain Concrete (PCC) and Reinforced Concrete (RCC).",
+                answer: "<ul><li><b>Composition:</b> PCC = Cement + Aggregates + Water. RCC = PCC + Steel Rebars.</li><li><b>Tensile Capacity:</b> PCC is weak in tension; RCC resists high tension & bending.</li><li><b>Applications:</b> PCC is used for bed layers and paving; RCC is used for beams, columns, and slabs.</li></ul>"
+            },
+            {
+                unit: "unit1",
+                unitLabel: "Unit I",
+                symbol: "♠",
+                question: "Compare Fibre-Reinforced Concrete (FRC) and Lightweight Concrete (LWC).",
+                answer: "<ul><li><b>FRC:</b> Contains discrete fibers (steel/glass/poly). Prevents micro-cracks and gives high impact/shock resistance. Used in pavements & precast slabs.</li><li><b>LWC:</b> Uses lightweight aggregate or air-entrainment. Low density (300-1850 kg/m³) with high thermal insulation. Used in high-rise partition walls.</li></ul>"
+            },
+            {
+                unit: "unit1",
+                unitLabel: "Unit I",
+                symbol: "♦",
+                question: "Compare Bitumen, Tar, and Bituminous Emulsion.",
+                answer: "<ul><li><b>Bitumen:</b> Petroleum refining byproduct; black, highly water-resistant; ideal for road paving.</li><li><b>Tar:</b> Derived from coal distillation; high heat susceptibility.</li><li><b>Emulsion:</b> Suspended bitumen droplets in water; used in cold rainy weather repairs.</li></ul>"
+            },
+            {
+                unit: "unit1",
+                unitLabel: "Unit I",
+                symbol: "♣",
+                question: "Explain engineered timber products: Plywood, MDF, and Glulam.",
+                answer: "<ul><li><b>Plywood:</b> Cross-laminated wood veneers glued at 90° angles; highly warp-resistant.</li><li><b>MDF:</b> Fine wood fibers bonded under heat/resin; smooth uniform surface.</li><li><b>Glulam:</b> Layers of solid timber glued together for large-span structural roof beams.</li></ul>"
+            },
+            {
+                unit: "unit1",
+                unitLabel: "Unit I",
+                symbol: "♥",
+                question: "Describe structural glass types: Laminated, Wired, and Reflective glass.",
+                answer: "<ul><li><b>Laminated Glass:</b> PVB plastic interlayer between glass sheets; shatter-proof safety glass.</li><li><b>Wired Glass:</b> Contains internal wire mesh; delays thermal fire break.</li><li><b>Reflective Glass:</b> Metallic film coating that bounces off solar heat rays.</li></ul>"
+            },
+
+            // UNIT 2
+            {
+                unit: "unit2",
+                unitLabel: "Unit II",
+                symbol: "♠",
+                question: "Define Building and explain NBC Occupancy Groups A to I.",
+                answer: "<b>NBC Occupancy Classification:</b><ul><li><b>Group A:</b> Residential</li><li><b>Group B:</b> Educational</li><li><b>Group C:</b> Institutional (Hospitals)</li><li><b>Group D:</b> Assembly (Theaters)</li><li><b>Group E:</b> Business (Offices)</li><li><b>Group F:</b> Mercantile (Shops/Malls)</li><li><b>Group G:</b> Industrial (Factories)</li><li><b>Group H:</b> Storage</li><li><b>Group I:</b> Hazardous</li></ul>"
+            },
+            {
+                unit: "unit2",
+                unitLabel: "Unit II",
+                symbol: "♦",
+                question: "Compare Load Bearing Structures and Framed Structures.",
+                answer: "<ul><li><b>Load Bearing:</b> Load goes Slab → Wall → Footing → Soil. Restricted to 2-3 stories; thick masonry walls.</li><li><b>Framed Structure:</b> Load goes Slab → Beams → Columns → Footings → Soil. Ideal for high-rise buildings with thin partition walls.</li></ul>"
+            },
+            {
+                unit: "unit2",
+                unitLabel: "Unit II",
+                question: "Explain the functions of Plinth, DPC, and Foundation.",
+                answer: "<ul><li><b>Plinth:</b> Elevated base level above ground; blocks rain runoff from entering.</li><li><b>DPC (Damp Proof Course):</b> Impervious layer at plinth level stopping upward capillary rise of ground moisture.</li><li><b>Foundation:</b> Structural base that safely spreads load to stable deep subsoil.</li></ul>"
+            },
+            {
+                unit: "unit2",
+                unitLabel: "Unit II",
+                symbol: "♠",
+                question: "Differentiate between Shallow Foundations and Deep Foundations.",
+                answer: "<ul><li><b>Shallow Foundation:</b> Depth is equal to or less than width ($D_f \\le B$). Loads spread laterally to topsoil (e.g., Isolated, Spread, Raft).</li><li><b>Deep Foundation:</b> Depth is greater than width ($D_f > B$). Loads transfer deep via skin friction or end bearing (e.g., Piles, Piers, Caissons).</li></ul>"
+            },
+            {
+                unit: "unit2",
+                unitLabel: "Unit II",
+                symbol: "♦",
+                question: "Explain Raft / Mat Foundation and when it is adopted.",
+                answer: "<b>Raft Foundation:</b> A continuous reinforced concrete slab supporting all columns/walls across the entire structure area.<br><br><b>When Adopted:</b><ul><li>Soil bearing capacity is low.</li><li>Heavy column structural loads.</li><li>Individual footings would cover over 50% of ground footprint.</li></ul>"
+            },
+            {
+                unit: "unit2",
+                unitLabel: "Unit II",
+                symbol: "♣",
+                question: "Describe foundation designs for Black Cotton Soil.",
+                answer: "<b>Soil Issue:</b> High swelling when wet & deep shrinkage cracks when dry.<br><br><b>Solution: Under-Reamed Pile Foundation</b><ul><li>Bored cast-in-situ concrete piles with bulbous enlarged ends (under-reams).</li><li>Anchors the foundation firmly into stable, non-expansive subsoil layers deep underground.</li></ul>"
+            },
+            {
+                unit: "unit2",
+                unitLabel: "Unit II",
+                symbol: "♥",
+                question: "Describe foundation design for Soft/Marshy Soil (up to 6m depth).",
+                answer: "<b>Soil Issue:</b> Extreme risk of differential settlement and low shear strength.<br><br><b>Solution: End-Bearing Concrete Piles</b><ul><li>Piles extend down past the entire 6m weak soft layer to rest directly on hard underlying rock/strata.</li><li>Connected at top by a rigid concrete pile cap.</li></ul>"
+            },
+            {
+                unit: "unit2",
+                unitLabel: "Unit II",
+                symbol: "♠",
+                question: "Explain key placement rules for Doors, Windows, and Cupboards.",
+                answer: "<ul><li><b>Doors:</b> Located in room corners to save usable wall area.</li><li><b>Windows:</b> Positioned on opposite walls to ensure cross-ventilation and natural lighting without glare.</li><li><b>Cupboards:</b> Recessed into walls to keep floor space clear.</li></ul>"
+            }
+        ];
+
+        let isAllFlipped = false;
+
+        function renderDeck(cards) {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = '';
+
+            cards.forEach((card, idx) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'card-wrapper';
+                cardEl.innerHTML = `
+                    <div class="card-3d" onclick="this.classList.toggle('flipped')">
+                        <div class="card-face card-front">
+                            <span class="card-corner-icon top-left">${card.symbol}</span>
+                            <span class="card-corner-icon bottom-right">${card.symbol}</span>
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span class="card-tag ${card.unit === 'unit1' ? 'tag-u1' : 'tag-u2'}">${card.unitLabel}</span>
+                                <span style="font-size:0.8rem; font-weight:700; color:#94a3b8;">Card #${idx + 1}</span>
+                            </div>
+                            <div class="card-question">${card.question}</div>
+                            <div class="card-hint">Tap to flip <span>↻</span></div>
+                        </div>
+                        <div class="card-face card-back">
+                            <div class="answer-header">Answer Summary</div>
+                            <div class="answer-body">${card.answer}</div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(cardEl);
+            });
+
+            document.getElementById('cardCounter').innerText = `Showing ${cards.length} of ${flashcards.length} revision cards`;
+        }
+
+        function filterCards(unit, btn) {
+            document.querySelectorAll('.btn-group .btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            applyFilter(unit, searchVal);
+        }
+
+        function applyFilter(selectedUnit, searchVal) {
+            if(!selectedUnit) {
+                const activeBtn = document.querySelector('.btn-group .btn.active');
+                if(activeBtn.innerText.includes('Unit I')) selectedUnit = 'unit1';
+                else if(activeBtn.innerText.includes('Unit II')) selectedUnit = 'unit2';
+                else selectedUnit = 'all';
+            }
+
+            const filtered = flashcards.filter(c => {
+                const matchUnit = selectedUnit === 'all' || c.unit === selectedUnit;
+                const matchSearch = c.question.toLowerCase().includes(searchVal) || c.answer.toLowerCase().includes(searchVal);
+                return matchUnit && matchSearch;
+            });
+
+            renderDeck(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            applyFilter(null, e.target.value.toLowerCase());
+        });
+
+        function toggleFlipAll() {
+            isAllFlipped = !isAllFlipped;
+            const cards = document.querySelectorAll('.card-3d');
+            cards.forEach(card => {
+                if(isAllFlipped) card.classList.add('flipped');
+                else card.classList.remove('flipped');
+            });
+            document.getElementById('flipAllBtn').innerText = isAllFlipped ? "🔄 Reset Deck" : "🔄 Flip All";
+        }
+
+        // Initial Load
+        renderDeck(flashcards);
+    </script>
+</body>
+</html>
