@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BCT (23CIV1301) Comprehensive Revision Deck</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-green: #4ade80;
+      --accent-purple: #c084fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-blue);
+      color: #000;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      perspective: 1000px;
+      height: 380px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: left;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      border-radius: 12px;
+    }
+
+    .card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .card-front {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .card-back {
+      background-color: #090d16;
+      border: 1px solid var(--accent-blue);
+      transform: rotateY(180deg);
+    }
+
+    .tag {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .tag-u1 { background-color: rgba(56, 189, 248, 0.2); color: var(--accent-blue); }
+    .tag-u2 { background-color: rgba(192, 132, 252, 0.2); color: var(--accent-purple); }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .card-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: auto;
+      text-align: right;
+      font-style: italic;
+    }
+
+    .card-back p, .card-back ul {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .card-back ul {
+      padding-left: 18px;
+    }
+
+    .card-back strong {
+      color: var(--accent-green);
+    }
+
+    /* Custom Scrollbar for Card Back */
+    .card-back::-webkit-scrollbar, .card-front::-webkit-scrollbar {
+      width: 4px;
+    }
+    .card-back::-webkit-scrollbar-thumb, .card-front::-webkit-scrollbar-thumb {
+      background: var(--card-border);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>BCT (23CIV1301) Master Revision Deck</h1>
+    <p>Complete Syllabus Coverage: 44 In-Depth Flashcards for Unit I & Unit II</p>
+  </header>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all')">All Cards (44)</button>
+    <button class="filter-btn" onclick="filterCards('u1')">Unit 1: Building Materials (22)</button>
+    <button class="filter-btn" onclick="filterCards('u2')">Unit 2: Construction & Foundations (22)</button>
+  </div>
+
+  <div class="grid" id="cardGrid">
+    <!-- Cards JavaScript Injected Here -->
+  </div>
+
+  <script>
+    const flashcards = [
+      // UNIT 1: BUILDING MATERIALS (22 CARDS)
+      {
+        unit: "u1",
+        title: "Cement: Definition & Core Functions",
+        front: "What is cement and what are its primary functions in building construction?",
+        back: "<strong>Definition:</strong> Finely powdered binding material that forms a plastic paste with water, setting and hardening over time.<br><strong>Primary Functions:</strong><br>• Acts as a binding medium to unify fine and coarse aggregates.<br>• Fills void spaces within aggregate matrices.<br>• Imparts compressive strength and structural durability.<br>• Forms mortar for masonry/plastering and concrete for RCC structural members."
+      },
+      {
+        unit: "u1",
+        title: "Key Physical Properties of Cement",
+        front: "List and explain the 6 essential engineering properties of cement.",
+        back: "• <strong>Fineness:</strong> Governs hydration rate and early strength gain.<br>• <strong>Setting Time:</strong> Initial (≥30 mins) for placing; Final (≤600 mins) for hard structure.<br>• <strong>Soundness:</strong> Resistance to volumetric expansion/cracking post-setting.<br>• <strong>Compressive Strength:</strong> Standard test at 3, 7, & 28 days.<br>• <strong>Workability:</strong> Ability of paste to mix and place smoothly.<br>• <strong>Durability:</strong> Resists weathering, chemical attack, and moisture."
+      },
+      {
+        unit: "u1",
+        title: "Bogue's Compounds in Cement Hydration",
+        front: "What are the four Bogue's compounds in cement and their specific functions?",
+        back: "• <strong>C3S (Alite, 40-50%):</strong> Rapid hydration; provides early strength (1-14 days).<br>• <strong>C2S (Belite, 20-25%):</strong> Slow hydration; provides long-term ultimate strength (>28 days).<br>• <strong>C3A (Celite, 8-12%):</strong> Flash setting reaction; high heat of hydration.<br>• <strong>C4AF (Felite, 8-10%):</strong> Low strength contribution; provides grey color and clinkering."
+      },
+      {
+        unit: "u1",
+        title: "Common Cement Types & Applications",
+        front: "Differentiate between OPC, PPC, Rapid Hardening, and Low Heat Cement.",
+        back: "• <strong>OPC (33, 43, 53 grades):</strong> General RCC, brickwork, plastering.<br>• <strong>PPC (contains fly ash):</strong> Sulphate resistant, low heat; used in marine/mass concrete.<br>• <strong>Rapid Hardening:</strong> High C3S & fine grind; used for precast & fast repairs.<br>• <strong>Low Heat Cement:</strong> Reduced C3A/C3S; used in gravity dams to avoid thermal cracking."
+      },
+      {
+        unit: "u1",
+        title: "Manufactured Sand (M-Sand): Production Process",
+        front: "Explain the step-by-step manufacturing process of M-Sand.",
+        back: "1. <strong>Quarrying:</strong> Select hard granite/basalt rock.<br>2. <strong>Primary Crushing:</strong> Break large rocks using jaw crushers.<br>3. <strong>Secondary/Tertiary Crushing:</strong> Cone crushers/VSI reduce rock to fine sizes.<br>4. <strong>Screening:</strong> Sieve into controlled gradations (<4.75mm).<br>5. <strong>Washing:</strong> Remove ultra-fine dust, silt, and clay.<br>6. <strong>Shaping:</strong> Process to achieve cubical, well-graded particles."
+      },
+      {
+        unit: "u1",
+        title: "M-Sand vs. Natural River Sand",
+        front: "Why is M-Sand preferred over Natural River Sand in modern construction?",
+        back: "• <strong>Eco-Friendly:</strong> Stops riverbed mining and preserves water tables.<br>• <strong>Consistent Quality:</strong> Controlled gradation without silt, clay, or organic matter.<br>• <strong>Higher Bond Strength:</strong> Angular texture enhances mechanical interlocking.<br>• <strong>Economic & Available:</strong> Localized production avoids supply shortages."
+      },
+      {
+        unit: "u1",
+        title: "Concrete Mix Components & Functions",
+        front: "Detail the specific functions of Cement, Fine Aggregate, Coarse Aggregate, and Water in concrete.",
+        back: "• <strong>Cement:</strong> Binder; hydrates to lock matrix together.<br>• <strong>Fine Aggregate (Sand):</strong> Fills voids between coarse aggregates, improves workability.<br>• <strong>Coarse Aggregate (Grit/Stone):</strong> Forms structural skeleton (~70-80% volume), gives strength, limits shrinkage.<br>• <strong>Water:</strong> Triggers hydration reaction; provides fluidity/workability."
+      },
+      {
+        unit: "u1",
+        title: "Plain Cement Concrete (PCC) vs. Reinforced Concrete (RCC)",
+        front: "Compare PCC and RCC across structural behavior and applications.",
+        back: "• <strong>PCC:</strong> Cement + Aggregates + Water. High compressive strength, very low tensile strength. Uses: Bedding, levelling, flooring.<br>• <strong>RCC:</strong> PCC + Embedded Steel Rebar. Resists both heavy compression and tension. Uses: Beams, columns, slabs, footings, retaining walls."
+      },
+      {
+        unit: "u1",
+        title: "Special Concrete: Fibre-Reinforced Concrete (FRC)",
+        front: "What is FRC? State its key properties and construction applications.",
+        back: "• <strong>Definition:</strong> Concrete mix containing discrete fibrous materials (steel, glass, synthetic).<br>• <strong>Properties:</strong> High impact resistance, controls shrinkage micro-cracking, improves flexural toughness.<br>• <strong>Applications:</strong> Industrial floor slabs, bridge decks, tunnel linings, precast panels, pavement overlays."
+      },
+      {
+        unit: "u1",
+        title: "Special Concrete: Lightweight Concrete (LWC)",
+        front: "Describe Lightweight Concrete, its properties, and structural uses.",
+        back: "• <strong>Definition:</strong> Concrete using low-density aggregates (pumice, expanded clay) or air void cellular structures.<br>• <strong>Properties:</strong> Low density (800-1800 kg/m³), excellent thermal and sound insulation, reduces structural dead load.<br>• <strong>Applications:</strong> High-rise partition walls, roof deck insulation, AAC blocks, structural filling."
+      },
+      {
+        unit: "u1",
+        title: "High-Performance Concrete (HPC) vs. Polymer Concrete",
+        front: "Contrast High-Performance Concrete (HPC) with Polymer Concrete.",
+        back: "• <strong>HPC:</strong> Water-cement mix + mineral admixtures (silica fume/fly ash). High strength (>60 MPa), ultra-low permeability, extreme durability. Uses: Skyscraper columns, long-span bridges, dams.<br>• <strong>Polymer Concrete:</strong> Polymer resin binder (epoxy/polyester) replaces cement entirely. Rapid curing, high chemical resistance, high adhesion. Uses: Chemical plant floors, patch repairs, drainage channels."
+      },
+      {
+        unit: "u1",
+        title: "Ceramics: Properties & Building Applications",
+        front: "What are structural ceramics? List their properties and applications.",
+        back: "• <strong>Definition:</strong> Inorganic, non-metallic materials formed by high-temperature firing of clay/minerals.<br>• <strong>Properties:</strong> High compressive strength, hard, chemically inert, heat/water-resistant.<br>• <strong>Applications:</strong> Floor and wall vitrified tiles, sanitaryware (basins/toilets), terracotta roof tiles, drainage pipes."
+      },
+      {
+        unit: "u1",
+        title: "Refractory Materials: Engineering Importance",
+        front: "Explain the properties and construction uses of refractory materials.",
+        back: "• <strong>Definition:</strong> Materials engineered to withstand extreme temperatures without deforming or melting.<br>• <strong>Properties:</strong> High thermal stability, high load-bearing capacity at elevated temperatures, chemical slag resistance.<br>• <strong>Applications:</strong> Linings for industrial furnaces, kilns, boilers, chimneys, fireplaces, incinerators."
+      },
+      {
+        unit: "u1",
+        title: "Bitumen vs. Asphalt: Key Distinctions",
+        front: "Differentiate between Bitumen and Asphalt in terms of composition and use.",
+        back: "• <strong>Bitumen:</strong> Sticky, viscous petroleum refining residue. Acts strictly as a binder/waterproofing coating.<br>• <strong>Asphalt:</strong> Composite mixture of bitumen binder (~5-10%) + mineral aggregate sand/gravel (~90-95%). Used as the structural paving material for roads, highways, and airport runways."
+      },
+      {
+        unit: "u1",
+        title: "Bitumen Modifications: Cutbacks & Emulsions",
+        front: "What are Cutback Bitumen and Bitumen Emulsion? Where are they used?",
+        back: "• <strong>Cutback Bitumen:</strong> Bitumen dissolved in volatile solvents (kerosene/naphtha) to lower viscosity for cold application.<br>• <strong>Bitumen Emulsion:</strong> Microscopic bitumen droplets suspended in water using emulsifying agents. Used for cold patch repair, tack coats, and wet weather works."
+      },
+      {
+        unit: "u1",
+        title: "Timber: Engineering Properties & Natural Defects",
+        front: "State the desirable properties of good timber and common defects.",
+        back: "• <strong>Good Properties:</strong> High strength-to-weight ratio, durability, hardness, straight grain, ease of workability.<br>• <strong>Common Defects:</strong> Knots (branch bases), Shakes/Splits (fiber separation), Warping (twisting during drying), Fungal Decay (rot), Insect Attack (termites)."
+      },
+      {
+        unit: "u1",
+        title: "Preservation & Seasoning of Timber",
+        front: "Why is timber seasoned, and how is it preserved against decay?",
+        back: "• <strong>Seasoning:</strong> Controlled drying (Air/Kiln) to reduce moisture content below 12%, preventing warping and rot.<br>• <strong>Preservation Methods:</strong> Creosoting (coal tar oil), Chemical pressure treatment (CCA - Copper Chrome Arsenic), Painting/Varnishing, Fire-retardant chemical coats."
+      },
+      {
+        unit: "u1",
+        title: "Structural Glass: Types & Applications",
+        front: "Detail 4 structural/architectural glass types and their specific uses.",
+        back: "• <strong>Float Glass:</strong> Basic flat clear sheets for general windows.<br>• <strong>Laminated Glass:</strong> Bonded PVB interlayer; shatterproof safety glass for skylights and curtain walls.<br>• <strong>Wired Glass:</strong> Embedded wire mesh for fire resistance.<br>• <strong>Reflective Glass:</strong> Metallic film coating to reflect solar heat in commercial facades."
+      },
+      {
+        unit: "u1",
+        title: "Plastics in Construction: Thermoplastics vs. Thermosetting",
+        front: "Differentiate Thermoplastics and Thermosetting plastics with applications.",
+        back: "• <strong>Thermoplastics (PVC, HDPE):</strong> Can be repeatedly melted and reshaped. Applications: Plumbing pipes, electric conduits, rainwater gutters.<br>• <strong>Thermosetting (Epoxy, Bakelite):</strong> Permanently cross-linked once moulded. Applications: High-strength adhesives, heavy-duty floor coatings, electrical switches."
+      },
+      {
+        unit: "u1",
+        title: "Structural Steel: Properties & Sections",
+        front: "Why is structural steel vital in construction? Name common rolled steel sections.",
+        back: "• <strong>Key Properties:</strong> High tensile and compressive strength, high ductility (warns before failure), uniform isotropic quality.<br>• <strong>Common Sections:</strong> I-Beams (universal beams), Channels (ISMC), Angles (ISA), Hollow Structural Sections (pipes/tubes), Steel Rebar (Fe 500/550)."
+      },
+      {
+        unit: "u1",
+        title: "Geotextiles: Functions & Applications",
+        front: "What are geotextiles? List their 4 primary engineering functions.",
+        back: "• <strong>Definition:</strong> Permeable synthetic fabrics (polypropylene/polyester) used with soil foundation engineering.<br>• <strong>Primary Functions:</strong><br>1. Separation (prevents sub-base mixing).<br>2. Filtration (allows water pass, retains soil).<br>3. Reinforcement (improves shear strength).<br>4. Drainage (conveys water along plane)."
+      },
+      {
+        unit: "u1",
+        title: "Advanced Materials: Carbon Composites & Graphene",
+        front: "Describe the properties and potential of Carbon Composites and Graphene.",
+        back: "• <strong>Carbon Fibre Composites (CFRP):</strong> Extremely high strength-to-weight ratio, non-corrosive. Used for structural retrofitting and seismic strengthening of concrete columns.<br>• <strong>Graphene:</strong> Atomically thin carbon lattice with incredible tensile strength and conductivity. Used as nano-admixtures to drastically increase cement density and strength."
+      },
+
+      // UNIT 2: BUILDING CONSTRUCTION & FOUNDATIONS (22 CARDS)
+      {
+        unit: "u2",
+        title: "NBC Building Occupancy Classification (Groups A to I)",
+        front: "List all 9 NBC building occupancy classifications with an example for each.",
+        back: "• <strong>Group A (Residential):</strong> Apartments/Houses<br>• <strong>Group B (Educational):</strong> Schools/Colleges<br>• <strong>Group C (Institutional):</strong> Hospitals/Jails<br>• <strong>Group D (Assembly):</strong> Auditoriums/Theaters<br>• <strong>Group E (Business):</strong> Corporate Offices/Banks<br>• <strong>Group F (Mercantile):</strong> Malls/Supermarkets<br>• <strong>Group G (Industrial):</strong> Factories/Mills<br>• <strong>Group H (Storage):</strong> Cold Storage/Warehouses<br>• <strong>Group I (Hazardous):</strong> Chemical Plants"
+      },
+      {
+        unit: "u2",
+        title: "Load-Bearing vs. Framed Structures",
+        front: "Compare Load-Bearing Structures and Framed Structures across key parameters.",
+        back: "• <strong>Load-Bearing:</strong> Slab → Masonry Walls → Wall Footing → Soil. Height limited to ≤2-3 floors. Wall modification impossible.<br>• <strong>Framed Structure:</strong> Slab → Beams → Columns → Footings → Soil. Ideal for multi-story skyscrapers. High floor plan layout flexibility."
+      },
+      {
+        unit: "u2",
+        title: "Site Selection Criteria: Residential Buildings",
+        front: "List 6 critical factors for selecting a residential building site.",
+        back: "1. <strong>Environment:</strong> Quiet, hygienic, clear of industrial smoke/noise.<br>2. <strong>Soil Strata:</strong> High Safe Bearing Capacity (SBC) ground.<br>3. <strong>Civic Amenities:</strong> Near schools, hospitals, transit, markets.<br>4. <strong>Drainage:</strong> Elevated terrain preventing waterlogging.<br>5. <strong>Services:</strong> Municipal water, power, sewage connections.<br>6. <strong>Natural Light & Air:</strong> Clear orientation for cross-ventilation."
+      },
+      {
+        unit: "u2",
+        title: "Site Selection: Commercial vs. Industrial Buildings",
+        front: "Contrast site selection criteria for Commercial and Industrial buildings.",
+        back: "• <strong>Commercial:</strong> High-visibility central locations, direct public transport access, major customer footfall, extensive multi-vehicle parking, high utility connections.<br>• <strong>Industrial:</strong> Large land acreage for expansion, proximity to raw materials, heavy highway/rail freight access, heavy industrial power/water lines, distant from residential zones for waste management."
+      },
+      {
+        unit: "u2",
+        title: "Site Selection Criteria: Public Buildings",
+        front: "What specific factors govern site selection for public buildings like hospitals or stations?",
+        back: "• <strong>Accessibility:</strong> Centrally linked via major arterial roads.<br>• <strong>Spatial Capacity:</strong> Large footprints for crowd flow, plazas, parking.<br>• <strong>Safety & Emergency:</strong> Clear access for fire tenders and emergency vehicles.<br>• <strong>Context Sensitivity:</strong> Hospitals require low-noise zones; Stations require heavy traffic nodes."
+      },
+      {
+        unit: "u2",
+        title: "Sub-Structural Components: Plinth & DPC",
+        front: "Define Plinth and Damp Proof Course (DPC) and explain their functions.",
+        back: "• <strong>Plinth:</strong> Height of structure between Natural Ground Level and Finished Floor Level. Protects living space from surface water runoff and ground pests.<br>• <strong>DPC (Damp Proof Course):</strong> Continuous 25-50mm dense RCC/bituminous layer at plinth level. Stops capillary rise of ground moisture up into walls."
+      },
+      {
+        unit: "u2",
+        title: "Building Components: Lintel, Beam, Column, Slab",
+        front: "Briefly define the structural roles of Lintel, Beam, Column, and Slab.",
+        back: "• <strong>Slab:</strong> Flat horizontal member providing floor/roof surface.<br>• <strong>Beam:</strong> Horizontal member resisting flexural bending loads from slabs.<br>• <strong>Column:</strong> Vertical compression member transferring loads down to footings.<br>• <strong>Lintel:</strong> Short beam over door/window openings supporting upper masonry."
+      },
+      {
+        unit: "u2",
+        title: "Door Placement Principles in Residential Design",
+        front: "What architectural principles govern the arrangement of doors?",
+        back: "• Located near corners to maximize usable wall space.<br>• Should swing inward against adjacent walls.<br>• Main entrance should be prominent, accessible, and wide.<br>• Placed to preserve privacy in bedrooms and bathrooms.<br>• Arranged to allow smooth traffic paths without room disruption."
+      },
+      {
+        unit: "u2",
+        title: "Window & Ventilation Principles",
+        front: "State the rules governing window placement for light and ventilation.",
+        back: "• <strong>Cross Ventilation:</strong> Place windows on opposite/adjacent walls.<br>• <strong>Orientation:</strong> North/East facing windows maximize natural light without excessive solar heat.<br>• <strong>Window Area:</strong> Minimum 1/8th to 1/10th of floor area.<br>• Sill heights set appropriately (800-900mm for living rooms)."
+      },
+      {
+        unit: "u2",
+        title: "Cupboard & Storage Planning Rules",
+        front: "How should built-in cupboards be arranged in floor planning?",
+        back: "• Positioned against internal partition walls to preserve floor area.<br>• Recessed into wall niches wherever possible.<br>• Placed so open doors do not block room entrances or window light.<br>• Positioned for functional convenience near activity zones."
+      },
+      {
+        unit: "u2",
+        title: "Foundation: Definition & Core Purposes",
+        front: "Define foundation and state its 4 fundamental structural purposes.",
+        back: "• <strong>Definition:</strong> Lower part of sub-structure in direct contact with ground.<br>• <strong>Purposes:</strong><br>1. Distributes structural loads over large soil area safely within SBC limits.<br>2. Prevents differential (unequal) settlement.<br>3. Anchors building against wind, seismic, and lateral forces.<br>4. Provides a level structural platform over weak soil."
+      },
+      {
+        unit: "u2",
+        title: "Shallow vs. Deep Foundations",
+        front: "Compare Shallow and Deep Foundations using depth-to-width ratios and load transfer.",
+        back: "• <strong>Shallow Foundation (Depth D ≤ Width B):</strong> Transmits load via direct end-bearing on top soil strata (<3m depth). Used when topsoil has high SBC.<br>• <strong>Deep Foundation (Depth D > Width B):</strong> Transmits load to deep hard strata via skin friction and end-bearing (>3-6m). Used when topsoil is weak/compressible."
+      },
+      {
+        unit: "u2",
+        title: "Shallow Footing Types: Spread & Stepped Footings",
+        front: "Explain Spread Footing and Stepped Foundation with ideal conditions.",
+        back: "• <strong>Spread Footing:</strong> Wide pad (square/rectangular) under single column spreading load to lower soil pressure.<br>• <strong>Stepped Foundation:</strong> Foundation built in stepped tiers along sloping terrain. Economical, reduces heavy excavation, ensures uniform load distribution."
+      },
+      {
+        unit: "u2",
+        title: "Shallow Footing Types: Combined & Strap Footings",
+        front: "When are Combined Footings and Strap Footings used?",
+        back: "• <strong>Combined Footing:</strong> Single concrete pad supporting two closely-spaced columns whose isolated footings would otherwise overlap.<br>• <strong>Strap (Cantilever) Footing:</strong> Two isolated footings connected by a rigid structural strap beam. Used when an exterior column sits near a property line."
+      },
+      {
+        unit: "u2",
+        title: "Raft / Mat Foundation: Design & Adoption Conditions",
+        front: "What is a Raft Foundation? List 4 conditions for adopting it.",
+        back: "• <strong>Definition:</strong> Continuous heavy RCC slab supporting the entire building footprint.<br>• <strong>Conditions for Adoption:</strong><br>1. Low soil bearing capacity requiring >50% footprint coverage with isolated footings.<br>2. Heavy structural loads prone to differential settlement.<br>3. Highly variable soil strata under building.<br>4. Basement construction requiring water tightness."
+      },
+      {
+        unit: "u2",
+        title: "Thumb Rules for Foundation Dimensions",
+        front: "State standard empirical thumb rules for wall footings and raft thickness.",
+        back: "• <strong>Footing Width (W):</strong> Minimum 2B + 300mm (where B is wall thickness) or W = Load / SBC.<br>• <strong>Footing Depth (D):</strong> Rankine's formula: D = (p/w) * ((1-sin φ)/(1+sin φ))².<br>• <strong>Concrete Offset Projection:</strong> Projection beyond wall base = footing depth.<br>• <strong>Raft Thickness:</strong> Minimum 300mm to 1000mm depending on story count."
+      },
+      {
+        unit: "u2",
+        title: "Classification of Piles by Function",
+        front: "Classify pile foundations according to structural load transfer function.",
+        back: "• <strong>End-Bearing Piles:</strong> Rest on hard rock/strata at bottom; acts as column.<br>• <strong>Friction Piles:</strong> Transfer load via skin friction along pile surface in deep soft clay.<br>• <strong>Compaction Piles:</strong> Driven into loose sands to compact soil and boost SBC.<br>• <strong>Tension/Anchor Piles:</strong> Resist uplift forces or overturning moments."
+      },
+      {
+        unit: "u2",
+        title: "Classification of Piles by Material & Method",
+        front: "Classify piles by construction material and installation technique.",
+        back: "• <strong>By Material:</strong> RCC (precast/cast-in-situ), Steel (H-piles/pipes), Timber, Composite.<br>• <strong>By Installation:</strong><br>1. Driven Piles (precast impact-hammered into soil).<br>2. Bored Piles (hole augered first, then rebar/concrete poured).<br>3. Cast-in-Situ Piles (poured inside ground casing)."
+      },
+      {
+        unit: "u2",
+        title: "Special Soil Case: Black Cotton Soil Solutions",
+        front: "Why is Black Cotton soil dangerous, and what foundation is used?",
+        back: "• <strong>Problem:</strong> Expansive montmorillonite clay expands violently when wet and shrinks/cracks severely when dry, destroying standard footings.<br>• <strong>Solution: Under-Reamed Pile Foundation.</strong> Bored piles extend past active swell zone (>3m). Single/double bulbous under-reams anchor pile base against uplift."
+      },
+      {
+        unit: "u2",
+        title: "Under-Reamed Bored & Compacted Piles",
+        front: "Explain the working of Under-Reamed, Bored, and Compacted Concrete Piles.",
+        back: "• <strong>Under-Reamed Pile:</strong> Bored pile with enlarged bulb bottom anchoring in expansive soils.<br>• <strong>Bored Pile:</strong> Low vibration pile augered out and poured in place near existing buildings.<br>• <strong>Compacted Concrete Pile:</strong> Concrete rammed into shaft to compact surrounding soil and boost load capacity."
+      },
+      {
+        unit: "u2",
+        title: "Special Soil Case: Soft & Marshy Soils",
+        front: "How do you select foundations for soft/marshy soils up to 6m depth?",
+        back: "• <strong>Problem:</strong> Extremely low shear strength and high moisture cause high risk of catastrophic settlement.<br>• <strong>Solution: Driven End-Bearing Piles or Raft Foundation.</strong> Piles bypass entire 6m soft layer to lock into hard strata below, connected at top by a rigid RCC pile cap."
+      },
+      {
+        unit: "u2",
+        title: "Pier vs. Pile Foundations",
+        front: "Differentiate between Pile Foundations and Pier Foundations.",
+        back: "• <strong>Pile Foundation:</strong> Long, slender structural members (small diameter <0.6m, L>>B). Driven or augered deep into ground. Transmits load via skin friction + end bearing.<br>• <strong>Pier Foundation:</strong> Large diameter short-to-medium shafts (0.75-1.5m diameter). Poured in open excavated caisson shafts. Relies almost entirely on base end-bearing."
+      }
+    ];
+
+    function renderCards(cardsToRender) {
+      const grid = document.getElementById('cardGrid');
+      grid.innerHTML = '';
+      
+      cardsToRender.forEach((card, index) => {
+        const cardElement = document.createElement('div');
+        cardElement.className = 'card';
+        cardElement.onclick = () => cardElement.classList.toggle('flipped');
+
+        const unitTagClass = card.unit === 'u1' ? 'tag-u1' : 'tag-u2';
+        const unitLabel = card.unit === 'u1' ? 'Unit I: Materials' : 'Unit II: Construction';
+
+        cardElement.innerHTML = `
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="tag ${unitTagClass}">${unitLabel}</span>
+              <div class="card-title">${card.title}</div>
+              <p style="font-size: 0.95rem; color: #cbd5e1;">${card.front}</p>
+              <div class="card-hint">Tap to flip ➔</div>
+            </div>
+            <div class="card-back">
+              <span class="tag ${unitTagClass}">${unitLabel}</span>
+              <div>${card.back}</div>
+              <div class="card-hint">Tap to flip back 🔄</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(cardElement);
+      });
+    }
+
+    function filterCards(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (category === 'all') {
+        renderCards(flashcards);
+      } else {
+        const filtered = flashcards.filter(c => c.unit === category);
+        renderCards(filtered);
+      }
+    }
+
+    // Initial Render
+    renderCards(flashcards);
+  </script>
+</body>
+</html>
